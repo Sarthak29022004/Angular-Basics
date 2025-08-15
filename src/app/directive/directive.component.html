@@ -1,0 +1,78 @@
+<hr>
+<h2>directive works!</h2>
+<!-- Structural Directives -->
+ @if(isLoggedIn){
+    <h3>{{userName}}</h3>
+ }@else {
+    <h3>User is not logged in</h3>
+ }
+
+ @if(isAdmin){
+    <h3>Welcome admin</h3>
+ }@else if (isMember) {
+    <h3>Welcome Mamber</h3>
+ }@else if(isGuest){
+    <h3>Welcome Guest</h3>
+ }
+
+@if(count < 3){
+ <button (click)="countClick()">Count</button>
+}
+ @if (count > 3) {
+   <h4>Exceeded 3 login attempts, try again later</h4>
+ }
+
+ @if(userRole == 'Admin'){
+   <h4>Welcome User</h4>
+ }@else if (userRole == 'Member') {
+   <h4>Welcome Member</h4>
+ }
+
+<!-- ngTemplate outlet (you can repeat me code in different places)-->
+ <ng-template #callToAction>
+   <p><u >Call to action</u></p>
+   <button>Join now</button>
+ </ng-template>
+
+ <div [ngTemplateOutlet] = 'callToAction'>
+   <h4>Sidebar</h4>
+ </div>
+ <div [ngTemplateOutlet] = 'callToAction'>
+   <h4>Hero</h4>
+ </div>
+ <div [ngTemplateOutlet] = 'callToAction'>
+   <h4>Footer</h4>
+ </div>
+
+ <!-- ng for directives -->
+  <h3>{{users}} </h3>
+
+  @for (i of users; track i) {
+   <h3>{{i}}</h3>
+  }
+
+  <!-- fetch unordered list -->
+  <ul>
+   @for (i of users; track i) {
+      <li>{{i}}</li>
+   }
+  </ul>
+
+<!-- fetch objects from array -->
+ <ul>
+   @for (j of usersObj; track j) {
+   <li>{{j.id}}, {{j.name}}, {{j.email}}</li>
+   }
+ </ul>
+
+ <!-- change ditection -->
+  <button type="button" (click)="addNewUser()">Add user</button>
+
+  @for(j of usersObj; track j; let i = $index){
+    <li>{{i}}, {{j.name}} <button (click)="onDelete(i)">Delete</button> </li>
+  }
+
+  <!-- Array length -->
+   <h2>Length of Array {{usersObj.length}} </h2>
+   <!-- Style property -->
+   <h2 [style.color]="isLoggedin? 'green':'red'" [style.textTransform]="isLoggedin? 'uppercase':'lowercase'">Hii</h2>

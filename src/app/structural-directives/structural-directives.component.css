@@ -1,0 +1,19 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.cd {
+    border: 2px solid black;
+    height: 5rem;
+    font-size: 2.5rem;
+    font-weight: bolder;
+}
+
+.text {
+    font-size: 12px;
+}
+
+button {
+    padding: 3px 14px;
+}

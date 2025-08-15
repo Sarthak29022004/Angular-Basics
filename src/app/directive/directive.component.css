@@ -1,0 +1,9 @@
+*{
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+button{
+    background-color: crimson;
+    border-radius: 7px;
+    color: whitesmoke;
+}

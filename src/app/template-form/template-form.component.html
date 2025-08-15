@@ -1,0 +1,53 @@
+<div class="text-bg-secondary p-3">
+    <h1>Template Form</h1>
+    <h5>Using ngModel</h5>
+</div>
+
+<div class="container">
+    <form class="row">
+        <div class="row mt-4">
+            <div class="col mx-2">
+                <input type="text" name="firstName" [(ngModel)]="studentObj.firstName" class="form-control" placeholder="First name" aria-label="First name">
+            </div>
+            <div class="col mx-2">
+                <input type="text" name="lastName" [(ngModel)]="studentObj.lastName" class="form-control" placeholder="Last name" aria-label="Last name">
+            </div>
+            <div class="col mx-2 input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">&#64;</span>
+                <input type="text" name="Username" [(ngModel)]="studentObj.userName" class="form-control" placeholder="Username" aria-label="Username"
+                    aria-describedby="basic-addon1">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label for="inputCity" class="form-label">City</label>
+            <input type="text" name="city" [(ngModel)]="studentObj.city" class="form-control" id="inputCity">
+        </div>
+        <div class="col-md-4">
+            <label for="inputState" class="form-label">State</label>
+            <select id="inputState" name="state" [(ngModel)]="studentObj.state" class="form-select">
+                <option selected>Maharashtra</option>
+                <option>Goa</option>
+                <option>Karnataka</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="inputZip" class="form-label">Zip</label>
+            <input type="text" name="zipCode" [(ngModel)]="studentObj.zipCode" class="form-control" id="inputZip">
+        </div>
+        <div class="col-12 my-3">
+            <div class="form-check">
+                <input class="form-check-input" name="isAcceptsTerms" [(ngModel)]="studentObj.isAcceptsTerms" type="checkbox" id="gridCheck">
+                <label class="form-check-label" for="gridCheck">
+                    Agree to terms and conditions
+                </label>
+            </div>
+        </div>
+        <div class="col-12">
+            <button type="reset" class="btn btn-secondary me-2">Reset form</button>
+            <button type="submit" (click)="onSubmit()" class="btn btn-primary ">Sign in</button>
+        </div>
+    </form>
+    <div>
+        {{formsValue | json}}
+    </div>
+</div>

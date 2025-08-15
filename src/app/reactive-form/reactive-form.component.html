@@ -1,0 +1,100 @@
+<div class="p-3 mb-2 bg-secondary text-white">
+    <h1>Reactive Form</h1>
+    <h5>Create form & validation</h5>
+</div>
+<form class="row g-3 needs-validation custom" [formGroup]="studentForm" novalidate>
+    <div class="col-md-4">
+        <label for="validationCustom01" class="form-label">First name</label>
+        <input type="text" formControlName="firstName" class="form-control" id="validationCustom01" value=" " required>
+        <div class="text-danger">
+            @if (studentForm.controls['firstName'].touched && studentForm.controls['firstName'].errors?.['required']) {
+            <span> This is Required</span>
+            } @else if(studentForm.controls['firstName'].touched &&
+            studentForm.controls['firstName'].errors?.['minlength']) {
+            <span class="text-danger"> Min char 4 required</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label for="validationCustom02" class="form-label">Last name</label>
+        <input type="text" formControlName="lastName" class="form-control" id="validationCustom02" value=" " required>
+        <div class="text-danger">
+            @if (studentForm.controls['lastName'].touched && studentForm.controls['lastName'].errors?.['required']) {
+            <span>This is required</span>
+            } @else if (studentForm.controls['lastName'].touched && studentForm.controls['lastName'].errors?.['minlength']) {
+            <span>At least 4 char required</span>
+            } @else if(studentForm.controls['lastName'].touched && studentForm.controls['lastName'].errors?.['pattern']) {
+            <span>Special char not required</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label for="validationCustomUsername" class="form-label">Username</label>
+        <div class="input-group has-validation">
+            <span class="input-group-text" id="inputGroupPrepend">&#64;</span>
+            <input type="text" formControlName="userName" class="form-control" id="validationCustomUsername"
+                aria-describedby="inputGroupPrepend" required>
+        </div>
+        <div class="text-danger">
+            @if (studentForm.controls['userName'].touched && studentForm.controls['userName'].errors?.['required'])
+            {
+            <span>This is required</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label for="validationCustom03" class="form-label">City</label>
+        <input type="text" formControlName="city" class="form-control" id="validationCustom03" required>
+        <div class="text-danger">
+            @if (studentForm.controls['city'].touched && studentForm.controls['city'].errors?.['required']) {
+            <span>This is required</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-3">
+        <label for="validationCustom04" class="form-label">State</label>
+        <select class="form-select" formControlName="state" id="validationCustom04" required>
+            <option selected disabled value="">Choose...</option>
+            <option selected value="MH">MH</option>
+            <option value="KA">KA</option>
+            <option value="GA">GA</option>
+        </select>
+        <div class="text-danger">
+            @if (studentForm.controls['state'].touched && studentForm.controls['state'].errors?.['required']) {
+            <span>This is required</span>
+            }
+        </div>
+    </div>
+    <div class="col-md-3">
+        <label for="validationCustom05" class="form-label">ZipCode</label>
+        <input type="text" formControlName="zipCode" class="form-control" id="validationCustom05" required>
+        <div class="text-danger">
+            @if (studentForm.controls['zipCode'].touched && studentForm.controls['zipCode'].errors?.['required']) {
+            <span>This is required</span>
+            }
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" formControlName="isAcceptTerms" type="checkbox" value="" id="invalidCheck"
+                required>
+            <label class="form-check-label" for="invalidCheck">
+                Agree to terms and conditions
+            </label>
+            <div class="text-danger">
+                @if (studentForm.controls['isAcceptTerms'].touched &&
+                studentForm.controls['isAcceptTerms'].errors?.['required']) {
+                <span>This is required</span>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <button type="reset" class="btn btn-secondary me-2">Reset form</button>
+        <button type="submit" [disabled]="studentForm.invalid" class="btn btn-primary" (click)="onSave()">Sign
+            in</button>
+    </div>
+</form>
+<div>
+    {{formValue | json}}
+</div>

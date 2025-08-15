@@ -1,0 +1,105 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.main {
+    background-color: gray;
+    color: whitesmoke;
+    height: 100px;
+    width: 100%;
+}
+h1 {
+    margin-top: 5px;
+    margin-left: 5px;
+}
+h3 {
+    margin-left: 5px;
+}
+.main-div {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 2px;
+}
+
+.main-div div {
+    border: 2px solid black;
+    width: 24%;
+}
+.main-div div h1 {
+    padding-left: 35%;
+    margin-top: 10px;
+}
+.div1 {
+    background-color: red;
+}
+.div2 {
+    background-color: green;
+}
+.div3 {
+    background-color: gray;
+}
+.div4{
+    background-color: blue;
+}
+.red {
+    background-color: red;
+}
+.blue {
+    background-color: blue;
+}
+.toggle {
+    background-color: green;
+}
+#state {
+    position: relative;
+    font-size: 20px;
+}
+.checkbox {
+    position: relative;
+    font-size: 20px;
+}
+
+.num2 {
+    position: relative;
+}
+
+.num1 {
+    position: relative;
+}
+
+
+.toggle {
+    position: relative;
+    background-color: green;
+
+}
+.buttons {
+    display: flex;
+    margin-bottom: 40px;
+    justify-content: space-between;
+}
+table, th, td {
+    width: 600px;
+    border: 1px solid black;
+    border-collapse: collapse;
+  }
+button{
+    font-size: 20px;
+    border-radius: 7px;
+}
+.yellow{
+    background-color: yellow;
+}
+.gray{
+    background-color: silver;
+}
+.silver{
+    background-color: gold;
+}
+.non{
+    background-color: whitesmoke;
+}
+.pink{
+    background-color: rgb(255, 0, 208);
+}
+tr:hover {background-color: coral;}

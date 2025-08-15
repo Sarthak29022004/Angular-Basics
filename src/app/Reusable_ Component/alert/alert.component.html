@@ -1,0 +1,6 @@
+<div class="alert "
+    [ngClass]="{'alert-primary':alertType == 'Primary-Color', 'alert-secondary':alertType=='Secondary-Color'}"
+    role="alert">
+    <strong>{{alertType}}</strong>
+    {{message}}
+</div>

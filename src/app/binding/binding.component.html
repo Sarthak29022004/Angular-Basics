@@ -1,0 +1,54 @@
+<p>binding works!</p>
+<button class="px-2 mt-2 text-bg-primary" (click)="goToAttribute()">Go to Attribute</button>
+<h1>First Angular App</h1>
+<h2>{{ title }}</h2>
+<p>{{ 1+1 }}</p>
+<img src="{{imgUrl}}" alt="Angular image">
+<!-- <img [src]="imgUrl" alt="Angular image"> -->
+
+<!-- One way data binding (component to view,  ts => html) -->
+<button disabled = "{{isDisable}}">button using string interpolation</button>
+<button [disabled] = "isDisable">button using property binding</button> <br>
+
+<!-- Multiple class binding -->
+<button [class.active]="isActive"
+        [class.no-active]="!isActive">Click me</button><br>
+
+<!-- class binding -->
+<button [class.fruit]="fruitName == 'Apple' ">Click me</button> <br>
+
+<!-- Style Binding -->
+ <button [style.backgroundColor] = "isActive? 'yellow' : 'green' "
+         [style.border] = "isActive? '2px solid red' :'' " 
+        >Click</button> <br>
+
+<!-- Event Binding-->
+<button (click)="buttonClick()">Event Binding</button><br>
+<button (mouseover)="buttonClick1()">Event Binding</button><br>
+<input type="text" (keyup)="keyEnter()"><br>
+
+<!-- Event Filtering 1-->
+<input type="text" placeholder="keycode" (keyup)="KeyCode($event)"><br>
+<input type="text" (keyup.event)="keyEnter()"><br>
+
+<!-- Template Variable -->
+ <input type="text" (keyup.enter)="keyTemp(user)" #user id="userInput"> <br> <!--#user is a template variable-->
+
+<!-- Two way data binding (ngModel) (component to view & view to component,  ts => html => ts)-->
+ <input type="text" [value] = "userName" #username (keyup.enter)="updateUserName(username)"><br>
+  <input type="text" [(ngModel)] = "userName"> <!--When you use ngModel add formsModule in ts imports and donts use #template variable and not need to send value to method -->
+ <h4>{{userName}}</h4><br>
+ <input type="text" [(ngModel)]="textValue" (keyup.enter)="twowaybinding()">
+ <hr>
+<!-- Buttons -->
+ <div class="buttons">
+        <button class="btn">Hover</button>
+        <button class="glow-button">Hover</button>
+        <button class="button2">Hover</button>
+        <button class="button3">Hover</button>
+        <button class="glowing-button">Hover</button>
+        <button class="button-gl">Hover</button>
+        <button class="glow-button2">Hover</button>
+        <button class="glowing-button3">Hover</button>
+ </div>
+ 

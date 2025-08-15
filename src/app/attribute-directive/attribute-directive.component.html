@@ -1,0 +1,65 @@
+<div class="text-bg-secondary p-3">
+    <h1>Attribute Directive</h1>
+    <h3>[ngClass], [ngStyle]</h3>
+    <button class="button px-2 mt-2 bg-primary" [routerLink]="['/app-binding']">Go to Binding</button>
+</div>
+<div class="main-div">
+    <div class="div1" [ngClass]="div1BgColor">
+        <h1>Div1</h1>
+    </div>
+    <div class="div2" [ngClass]="isDiv2Active == true ? 'toggle' : 'yellow'">
+        <h1>Div2</h1>
+    </div>
+    <div class="div3" [ngClass]="num1 == num2 ? 'gold' : 'silver' ">
+        <h1>Div3</h1>
+    </div>
+    <div class="div4" [ngClass]="check == true ? 'pink' : 'non' ">
+        <h1>Div4</h1>
+    </div>
+</div>
+<div class="buttons">
+    <div>
+        <button class="red" (click)="addRedColor()">Add Red</button>
+        <button class="blue" (click)="addBlueColor()">Add Blue</button>
+    </div>
+    <div>
+        <button class="toggle" (click)="toggleDiv2Class()">Toggle</button>
+    </div>
+    <div>
+        <input type="text" [(ngModel)]="num1" placeholder="num 1" class="num1">
+        <input type="text" [(ngModel)]="num2" placeholder="num2" class="num2">
+    </div>
+    <div>
+        <input type="checkbox" class="checkbox" [(ngModel)]="check">
+        <select name="state" id="state">
+            <option value="Maharashtra" selected>Maharashtra</option>
+        </select>
+    </div>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Status</th>
+            <th>Gender</th>
+            <th>Total Marks</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let stud of studentList">
+            <td>{{stud.name}} </td>
+            <td>{{stud.country}}</td>
+            <td [ngStyle]="{'background-color':stud.isActive ? 'green' : 'red'}">
+                {{stud.isActive == true ? 'Active' : 'Non-active'}}
+            </td>
+            <td>{{stud.gender}}</td>
+            <td>
+                <div class="progress">
+                    <div class="progress-bar" [ngStyle]="{'width':stud.totalMarks+'%'}">{{stud.totalMarks}}</div>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div [ngStyle]="customStyle">Test Div</div>

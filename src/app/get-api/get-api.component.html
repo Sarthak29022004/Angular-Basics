@@ -1,0 +1,25 @@
+<div class="contain">
+    <div class="p-4 ps-5 bg-success text-white">
+        <h1>Get API</h1>
+    </div>
+    <app-alert [message]="'Welcome to Get API'" [alertType]="'Primary-Color'"></app-alert>
+    <div class="row">
+        <div class="ps-5 col-2">
+            <!-- <button class="btn btn-primary m-2" (click)="getAllUser()">Get Users</button> -->
+            <app-button [btnClass]="'btn m-2'" (onBtnClick)="getAllUser()" [btnText]="'Get Users'"></app-button>
+            <button class="btn btn-primary m-2" (click)="getAllCustomer()">Get Customers</button>
+        </div>
+        <div class="col-3">
+            <select class="form-select mt-2" name="" id="">
+                @for (item of userList; track $index) {
+                <option value="">{{item.name}}</option>
+                }
+            </select>
+            <select class="form-select mt-3" name="" id="">
+                @for (item of customerList; track $index) {
+                <option value="">{{item.userName}}</option>
+                }
+            </select>
+        </div>
+    </div>
+</div>

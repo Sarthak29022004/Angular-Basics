@@ -1,0 +1,13 @@
+.active{
+    background-color: crimson;
+    border-radius: 10px;
+    border: 2px solid yellow;
+}
+.no-active{
+    background-color: aqua;
+}
+.fruit{
+    background-color: rgb(189, 43, 226);
+    border-radius: 10px;
+    border: 2px solid rgb(0, 255, 208);
+}

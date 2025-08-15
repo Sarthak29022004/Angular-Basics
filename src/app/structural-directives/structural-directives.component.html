@@ -1,0 +1,94 @@
+<div class="text-bg-secondary p-3">
+    <h1>Structural Directive</h1>
+    <h3>*ngIf, *ngFor</h3>
+    <a class="btn btn-primary px-3" (click)="goToAttribute()">Go to Attribute Directives</a>
+</div>
+
+<div class="row text-center">
+    <div class="col">
+        <div class="div1 col cd m-2 py-2 bg-danger" *ngIf="isDiv1Visible">div1</div>
+    </div>
+    <div class="col">
+        <div class="div2 col cd m-2 py-2 bg-success" *ngIf="isDiv2Visible">div2</div>
+    </div>
+    <div class="col">
+        <div class="div3 col cd m-2 py-2 bg-warning" *ngIf="num1 == num2">div3</div>
+    </div>
+    <div class="col">
+        <div class="div4 col cd m-2 py-2 bg-primary" *ngIf="isActive">div4</div> <!--*ngIf = "isDiv4Visible == 'MH'"-->
+    </div>
+</div>
+<div class="row">
+    <div class="col d-flex justify-content-around">
+        <button type="button" class="btn btn-danger" (click)="hideDiv1()">Hide</button>
+        <button type="button" class="btn btn-primary" (click)="showDiv1()">Show</button>
+    </div>
+    <div class="col d-flex justify-content-center">
+        <button type="button" class="btn btn-success" (click)="toggle()">Toggle</button>
+    </div>
+    <div class="col d-flex justify-content-around text">
+        <input type="text" placeholder="num1" [(ngModel)]="num1">
+        <input type="text" placeholder="num2" [(ngModel)]="num2">
+    </div>
+    <div class="col d-flex justify-content-around">
+        <input type="checkbox" name="" id="" [(ngModel)]="isActive">
+        <select name="selects" id="sl" [(ngModel)]="isDiv4Visible">
+            <option value="MH" selected>Maharashtra</option>
+            <option value="KA">Karnataka</option>
+        </select>
+    </div>
+</div>
+<div class="row mt mx-5">
+    <div class="col">
+        <ul>
+            <li *ngFor="let city of cityArray">{{city}}</li>
+        </ul>
+    </div>
+    <div class="col">
+        <div *ngFor="let city of cityArray">{{city}}</div>
+    </div>
+    <div class="col">
+        <select name=""
+            id=""><!--if you apply ngFor in select then it creates multiple selects statements not options-->
+            <option *ngFor="let city of cityArray">{{city}}</option>
+        </select>
+    </div>
+    <div class="col">
+        <select name="" id="">
+            @for (stud of studentArray; track $index) {
+                <option value="">{{stud.id}}</option>
+            }
+            <!-- <option *ngFor="let stud of studentArray" value="stud.id">{{stud.name}}</option> -->
+        </select>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+        <table class="table table-primary table-striped">
+            <thead>Students
+                <tr class="fw-bold">
+                    <td>Id</td>
+                    <td>Name</td>
+                    <td>City</td>
+                    <td>Status</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stud of studentArray">
+                    <td>{{stud.id}}</td>
+                    <td>{{stud.name}}</td>
+                    <td>{{stud.city}}</td>
+                    <td>
+                        <!-- <span *ngIf="stud.isActive">Active</span>
+                        <span *ngIf="!stud.isActive">De-Active</span> -->
+                        <span>{{stud.isActive ? 'Active': 'De-Active'}}</span>
+                    </td>
+                    <!-- <td>{{stud.isActive}}</td> -->
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+Always use *ngIf and *ngFor insight the elements.
+Use &#64;for, &#64;if outside of elements.
